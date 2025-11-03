@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>As minhas notas</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="segmento">
+      <ion-segment-button value="TODO">
+        <ion-label>TO DO</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="DONE">
+        <ion-label>DONE</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-note color="medium">{{ notasFiltradas().length }} NOTAS</ion-note>
+
+  <ion-list>
+    <ion-item *ngFor="let n of notasFiltradas()">
+      <ion-label>
+        <h2>{{ n.texto }}</h2>
+        <p>Prioridade: {{ n.prioridade }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="abrirModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
